@@ -10,6 +10,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 const state = {
   lang: localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en'),
+  theme: localStorage.getItem('theme') || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
   mode: 'explore',
   region: null,
   selected: null,
@@ -53,6 +54,7 @@ const viewer = new Viewer($('#viewer'), {
 });
 
 const graph = new Graph($('#graph'), {
+  theme: state.theme,
   onPick: id => {
     if (state.mode === 'lesion' && isLesionable(id)) setLesion(id);
     else if (state.mode !== 'quiz') select(id, { keepGraph: true });
@@ -60,12 +62,26 @@ const graph = new Graph($('#graph'), {
 });
 graph.lang = state.lang;
 
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  const toggle = $('#theme-toggle');
+  if (toggle) toggle.checked = state.theme === 'dark';
+  graph.setTheme(state.theme);
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  localStorage.setItem('theme', theme);
+  applyTheme();
+}
+
 // ------------------------------------------------------------------ static text
 function applyStaticText() {
   document.documentElement.lang = state.lang;
   document.body.dataset.mode = state.mode;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t()[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t()[el.dataset.i18nAria]));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t()[el.dataset.i18nTitle]; });
   $('#search').placeholder = t().search;
   $('#search').setAttribute('aria-label', t().search);
   $('[data-action="graph-max"]').setAttribute('aria-label', t().enlargeGraph);
@@ -532,11 +548,13 @@ document.querySelectorAll('[data-layer]').forEach(cb => cb.addEventListener('cha
   viewer.setVisibleTypes(types);
 }));
 $('#ghost-toggle').addEventListener('change', e => { viewer.ghost.visible = e.target.checked; });
+$('#theme-toggle').addEventListener('change', e => setTheme(e.target.checked ? 'dark' : 'light'));
 $('#reset-view').addEventListener('click', () => viewer.resetView());
 $('#region').addEventListener('change', e => { setRegion(e.target.value); setMode(state.mode); });
 new ResizeObserver(() => graph.resize()).observe($('#graph'));
 
 window.addEventListener('hashchange', readHash);
 
+applyTheme();
 applyStaticText();
 readHash();

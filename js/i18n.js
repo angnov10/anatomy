@@ -3,7 +3,7 @@ export const UI = {
   en: {
     title: 'Anatomy',
     structuresTitle: 'Structure library', atlasLabel: 'THE INTERACTIVE ATLAS',
-    viewerLabel: 'Interactive 3D anatomy model', viewControls: 'Model view', zoomIn: 'Zoom in', zoomOut: 'Zoom out', modeLabel: 'Learning mode', languageLabel: 'Language',
+    viewerLabel: 'Interactive 3D anatomy model', viewControls: 'Model view', zoomIn: 'Zoom in', zoomOut: 'Zoom out', modeLabel: 'Learning mode', languageLabel: 'Language', darkMode: 'Dark mode',
     frontView: 'Front', backView: 'Back', overview: 'Overview', bodyGuide: 'Body outline',
     orbitHint: 'Drag to rotate · Scroll or pinch to zoom',
     exploreTitle: 'Every structure has a story.',
@@ -39,7 +39,6 @@ export const UI = {
     qTranslateAskEn: s => `What is the English name for <b>${s}</b>?`,
     qFunctionAsk: 'Which muscle has this function?',
     correct: 'Correct!', wrong: 'Not quite. Correct answer:', next: 'Next question', score: 'Score',
-    disclaimer: 'Learning aid only, not for clinical decisions. The 3D model is schematic. Segment values follow common textbooks (Moore, Prometheus) and vary by about one segment between sources; check against your course atlas.',
     sourceNote: 'Open source · code MIT · content CC BY 4.0',
     types: { bone: 'Bone', muscle: 'Muscle', nerve: 'Nerve', artery: 'Artery', organ: 'Organ', vein: 'Vein', brain: 'CNS structure', tract: 'Tract', function: 'Function' },
     showNames: 'Names',
@@ -72,7 +71,7 @@ export const UI = {
   de: {
     title: 'Anatomie',
     structuresTitle: 'Strukturbibliothek', atlasLabel: 'DER INTERAKTIVE ATLAS',
-    viewerLabel: 'Interaktives 3D-Anatomiemodell', viewControls: 'Modellansicht', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern', modeLabel: 'Lernmodus', languageLabel: 'Sprache',
+    viewerLabel: 'Interaktives 3D-Anatomiemodell', viewControls: 'Modellansicht', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern', modeLabel: 'Lernmodus', languageLabel: 'Sprache', darkMode: 'Dunkelmodus',
     frontView: 'Vorne', backView: 'Hinten', overview: 'Übersicht', bodyGuide: 'Körperumriss',
     orbitHint: 'Ziehen zum Drehen · Scrollen oder Aufziehen zum Zoomen',
     exploreTitle: 'Jede Struktur erzählt eine Geschichte.',
@@ -108,7 +107,6 @@ export const UI = {
     qTranslateAskEn: s => `Wie heißt <b>${s}</b> auf Englisch?`,
     qFunctionAsk: 'Welcher Muskel hat diese Funktion?',
     correct: 'Richtig!', wrong: 'Leider falsch. Richtige Antwort:', next: 'Nächste Frage', score: 'Punkte',
-    disclaimer: 'Nur als Lernhilfe, nicht für klinische Entscheidungen. Das 3D-Modell ist schematisch. Die Segmentangaben folgen gängigen Lehrbüchern (Moore, Prometheus) und weichen je nach Quelle um etwa ein Segment ab; bitte mit dem Atlas aus dem Kurs abgleichen.',
     sourceNote: 'Open Source · Code MIT · Inhalte CC BY 4.0',
     types: { bone: 'Knochen', muscle: 'Muskel', nerve: 'Nerv', artery: 'Arterie', organ: 'Organ', vein: 'Vene', brain: 'ZNS-Struktur', tract: 'Bahn', function: 'Funktion' },
     showNames: 'Namen',

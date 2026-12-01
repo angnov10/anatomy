@@ -17,51 +17,74 @@ const SIDE_SHORT = { en: { ipsi: 'ipsi', contra: 'contra', both: 'both', dominan
   de: { ipsi: 'ipsi', contra: 'kontra', both: 'beids.', dominant: 'dom.', partial: 'teilw.' } };
 
 export class Graph {
-  constructor(container, { onPick }) {
+  constructor(container, { onPick, theme = 'light' }) {
     this.onPick = onPick;
     this.lang = 'en';
+    this.theme = theme;
     this.cy = cytoscape({
       container,
       minZoom: 0.2, maxZoom: 3,
-      style: [
-        {
-          selector: 'node', style: {
-            'background-color': 'data(color)', label: 'data(label)', 'font-size': 10, color: '#23352e',
-            'text-wrap': 'wrap', 'text-max-width': 110, 'text-valign': 'bottom', 'text-margin-y': 3,
-            width: 18, height: 18, 'border-width': 1, 'border-color': '#fff',
-            'text-background-color': '#fffefa', 'text-background-opacity': 0.75, 'text-background-padding': 1,
-            'min-zoomed-font-size': 7
-          }
-        },
-        { selector: 'node[type="nerve"]', style: { shape: 'round-rectangle' } },
-        { selector: 'node[type="bone"]', style: { shape: 'hexagon' } },
-        { selector: 'node[type="artery"]', style: { shape: 'diamond' } },
-        { selector: 'node[type="organ"]', style: { shape: 'barrel', width: 22, height: 22 } },
-        { selector: 'node[type="vein"]', style: { shape: 'round-diamond' } },
-        { selector: 'node[type="brain"]', style: { shape: 'ellipse', width: 22, height: 22 } },
-        { selector: 'node[type="tract"]', style: { shape: 'round-tag' } },
-        { selector: 'node[type="function"]', style: { shape: 'star', width: 22, height: 22 } },
-        { selector: 'node.focus', style: { width: 30, height: 30, 'border-width': 3, 'border-color': '#326952', 'font-weight': 'bold', 'font-size': 12 } },
-        { selector: 'node.paralysed', style: { 'background-color': '#e0182d' } },
-        { selector: 'node.weakened', style: { 'background-color': '#ff9a1f' } },
-        { selector: 'node.lesion', style: { 'background-color': '#7a2cff', 'border-color': '#3a0090', 'border-width': 3 } },
-        { selector: 'node.cut', style: { opacity: 0.55 } },
-        { selector: 'node.spared', style: { 'background-color': '#bdbdbd' } },
-        {
-          selector: 'edge', style: {
-            width: 1.6, 'line-color': 'data(color)', 'target-arrow-color': 'data(color)', 'target-arrow-shape': 'triangle',
-            'arrow-scale': 0.8, 'curve-style': 'bezier', label: 'data(label)', 'font-size': 8, color: '#6b5600',
-            'text-rotation': 'autorotate', 'text-background-color': '#fffefa', 'text-background-opacity': 0.8,
-            'min-zoomed-font-size': 7
-          }
-        },
-        { selector: 'edge[type="origin"], edge[type="insertion"], edge[type="part"]', style: { 'line-style': 'dashed', 'target-arrow-shape': 'none' } }
-      ]
+      style: this.buildStyle()
     });
     this.cy.on('tap', 'node', e => this.onPick?.(e.target.id()));
     this.mode = 'neighbourhood';
     this.focusId = null;
     this.lesion = null;
+  }
+
+  buildStyle() {
+    const dark = this.theme === 'dark';
+    const ink = dark ? '#e8eee9' : '#23352e';
+    const bg = dark ? '#14201c' : '#fffefa';
+    const border = dark ? '#14201c' : '#fff';
+    const focusBorder = dark ? '#74c9a2' : '#326952';
+    const edgeInk = dark ? '#e5c665' : '#6b5600';
+    const neutralEdge = dark ? '#8fa397' : '#8a8a8a';
+    const branchEdge = dark ? '#7d9489' : '#555';
+    return [
+      {
+        selector: 'node', style: {
+          'background-color': 'data(color)', label: 'data(label)', 'font-size': 10, color: ink,
+          'text-wrap': 'wrap', 'text-max-width': 110, 'text-valign': 'bottom', 'text-margin-y': 3,
+          width: 18, height: 18, 'border-width': 1, 'border-color': border,
+          'text-background-color': bg, 'text-background-opacity': 0.8, 'text-background-padding': 1,
+          'min-zoomed-font-size': 7
+        }
+      },
+      { selector: 'node[type="nerve"]', style: { shape: 'round-rectangle' } },
+      { selector: 'node[type="bone"]', style: { shape: 'hexagon' } },
+      { selector: 'node[type="artery"]', style: { shape: 'diamond' } },
+      { selector: 'node[type="organ"]', style: { shape: 'barrel', width: 22, height: 22 } },
+      { selector: 'node[type="vein"]', style: { shape: 'round-diamond' } },
+      { selector: 'node[type="brain"]', style: { shape: 'ellipse', width: 22, height: 22 } },
+      { selector: 'node[type="tract"]', style: { shape: 'round-tag' } },
+      { selector: 'node[type="function"]', style: { shape: 'star', width: 22, height: 22 } },
+      { selector: 'node.focus', style: { width: 30, height: 30, 'border-width': 3, 'border-color': focusBorder, 'font-weight': 'bold', 'font-size': 12 } },
+      { selector: 'node.paralysed', style: { 'background-color': '#e0182d' } },
+      { selector: 'node.weakened', style: { 'background-color': '#ff9a1f' } },
+      { selector: 'node.lesion', style: { 'background-color': dark ? '#9457ff' : '#7a2cff', 'border-color': dark ? '#d7c2ff' : '#3a0090', 'border-width': 3 } },
+      { selector: 'node.cut', style: { opacity: 0.55 } },
+      { selector: 'node.spared', style: { 'background-color': dark ? '#55635e' : '#bdbdbd' } },
+      {
+        selector: 'edge', style: {
+          width: 1.6, 'line-color': 'data(color)', 'target-arrow-color': 'data(color)', 'target-arrow-shape': 'triangle',
+          'arrow-scale': 0.8, 'curve-style': 'bezier', label: 'data(label)', 'font-size': 8, color: edgeInk,
+          'text-rotation': 'autorotate', 'text-background-color': bg, 'text-background-opacity': 0.82,
+          'min-zoomed-font-size': 7
+        }
+      },
+      { selector: 'edge[type="branch"]', style: { 'line-color': branchEdge, 'target-arrow-color': branchEdge } },
+      { selector: 'edge[type="origin"], edge[type="insertion"], edge[type="part"]', style: { 'line-color': neutralEdge, 'target-arrow-color': neutralEdge, 'line-style': 'dashed', 'target-arrow-shape': 'none' } },
+      ...(dark ? [
+        { selector: 'node[type="vein"]', style: { 'background-color': '#587dc4' } },
+        { selector: 'edge[type="drains"]', style: { 'line-color': '#587dc4', 'target-arrow-color': '#587dc4' } }
+      ] : [])
+    ];
+  }
+
+  setTheme(theme) {
+    this.theme = theme;
+    this.cy.style(this.buildStyle());
   }
 
   label(s) {

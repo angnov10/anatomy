@@ -7,6 +7,7 @@
   <meta name="description" content="Free interactive anatomy in English, German and Latin: 3D model, connection graph, nerve lesion simulator and quiz. Explore all eight body regions.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%B4%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(t==='dark')document.documentElement.dataset.theme='dark';}catch{}</script>
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.min.js" } }
   </script>
@@ -26,9 +27,19 @@
       <button data-mode="lesion" data-i18n="lesion"></button>
       <button data-mode="quiz" data-i18n="quiz"></button>
     </nav>
-    <div class="lang" role="group" aria-label="Language" data-i18n-aria="languageLabel">
-      <button data-lang="de">DE</button>
-      <button data-lang="en">EN</button>
+    <div class="header-toggles">
+      <label class="theme-switch" data-i18n-title="darkMode" title="Dark mode">
+        <input id="theme-toggle" type="checkbox" role="switch" aria-label="Dark mode" data-i18n-aria="darkMode">
+        <span class="theme-track" aria-hidden="true">
+          <svg class="theme-icon sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="theme-icon moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-thumb"></span>
+        </span>
+      </label>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="languageLabel">
+        <button data-lang="de">DE</button>
+        <button data-lang="en">EN</button>
+      </div>
     </div>
   </header>
 
@@ -80,7 +91,6 @@
   </main>
 
   <footer>
-    <p><strong>⚠</strong> <span data-i18n="disclaimer"></span></p>
     <p class="small"><span data-i18n="sourceNote"></span> · <a href="https://github.com/mrdoob/three.js">three.js</a> · <a href="https://js.cytoscape.org">Cytoscape.js</a></p>
   </footer>
 
